@@ -1,0 +1,85 @@
+﻿@model IEnumerable<FeaturesManagementDemo.Models.Stadium>
+
+@{
+    ViewData["Title"] = "Stadiums";
+}
+
+<h1>Stadiums</h1>
+
+@if(Model != null)
+{
+    <p class="text-end">
+        <feature name="CreateStadiums">
+            <a class="btn btn-success btn-sm" asp-action="Create">Create New</a>
+        </feature>
+
+        <feature name="ExportStadiumsToXls">
+            <a class="btn btn-primary btn-sm" asp-action="ExportXls">Export to XLS</a>
+        </feature>
+
+        <feature name="ExportStadiumsToCsv">
+            <a class="btn btn-secondary btn-sm" asp-action="ExportCsv">Export to CSV</a>		
+        </feature>
+
+        <feature name="ExportStadiumsToXls, ExportStadiumsToCsv" requirement="Any">
+            <a class="btn btn-secondary btn-sm" asp-action="Export">Export</a>
+        </feature>
+	
+        <feature name="PrintStadiums">
+            <a class="btn btn-warning btn-sm" asp-action="Print">Print</a>
+        </feature>
+        <feature name="PrintStadiums" negate="true">
+            Printing is Disabled
+        </feature>
+
+    </p>
+    <table class="table table-bordered table-hover table-sm table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>
+                    Name
+                </th>
+                <th>
+                    Capacity
+                </th>
+                <th>
+                    Built Year
+                </th>
+                <th>
+                    Pitch Length
+                </th>
+                <th>
+                    Pitch Width
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Name)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Capacity)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.BuiltYear)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.PitchLength)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.PitchWidth)
+                    </td>
+                    <td class="text-end">
+                        <a class="btn btn-primary btn-sm" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                        <a class="btn btn-secondary btn-sm" asp-action="Details" asp-route-id="@item.Id">Details</a>
+                        <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
